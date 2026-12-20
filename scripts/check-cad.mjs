@@ -10,11 +10,16 @@ vm.runInContext(fs.readFileSync(dir+'assembly.js','utf8'),sandbox);
 const packed=sandbox.window.AUMANET_UPSTREAM;
 assert.equal(packed.parts.length,13);
 let total=0;
-for(const part of manifest.parts){
+const localParts=manifest.localParts??[];
+for(const part of [...manifest.parts,...localParts]){
  const bytes=fs.readFileSync(dir+part.filename);
  assert.equal(crypto.createHash('sha256').update(bytes).digest('hex'),part.sha256);
- assert.equal(crypto.createHash('sha1').update(`blob ${bytes.length}\0`).update(bytes).digest('hex'),part.gitBlob);
- assert.deepEqual(Buffer.from(packed.parts.find(p=>p.id===part.id).data,'base64'),bytes);
+ if(part.source){
+  assert.ok(fs.existsSync(part.source));
+ }else{
+  assert.equal(crypto.createHash('sha1').update(`blob ${bytes.length}\0`).update(bytes).digest('hex'),part.gitBlob);
+  assert.deepEqual(Buffer.from(packed.parts.find(p=>p.id===part.id).data,'base64'),bytes);
+ }
  const count=bytes.readUInt32LE(80);assert.equal(count,part.triangles);assert.equal(bytes.length,84+count*50);
  const bounds=[[Infinity,-Infinity],[Infinity,-Infinity],[Infinity,-Infinity]];
  for(let i=0;i<count;i++)for(let j=0;j<3;j++)for(let a=0;a<3;a++){
@@ -24,7 +29,7 @@ for(const part of manifest.parts){
 }
 assert.ok(manifest.parts.find(p=>p.id==='base-1').triangles>18000);
 assert.ok(manifest.parts.find(p=>p.id==='PCB frame-1').triangles>7000);
-console.log(`Verified ${manifest.parts.length} upstream STLs / ${total.toLocaleString()} triangles: pinned Git identity, SHA-256, offline byte equality, finite coordinates and measured bounds.`);
+console.log(`Verified ${manifest.parts.length} upstream and ${localParts.length} local STLs / ${total.toLocaleString()} triangles, including upstream Git identity and offline byte equality.`);
 
 // Exercise the viewer with the real three.js geometry implementation. Stub only
 // the GPU renderer and native pointer controls; this does not claim visual QA.

@@ -1,5 +1,7 @@
 # AuMaNET in Bambu Studio
 
+For the **HaLow tripod cup**, see the [print files, hardware list and assembly instructions](../cad/tripod-cup/README.md). Use the cup, deck and sled on a rigid-material plate and the USB plug on a separate TPU plate.
+
 Open **AuMaNET-Bambu-Workshop.3mf** as a project. This is the editable working project: Bambu Lab P1S, 0.4 mm standard nozzle, textured PEI, Bambu PA6-GF for rigid parts and Generic TPU for gaskets. Material choice is a starting preset; use the profile for your actual spool before printing.
 
 | Plate | Contents | Material / purpose |
@@ -43,10 +45,11 @@ The blank is 63.6 × 82 × 6 mm. S3/HaLow clearance is 25.6 × 44.6 mm; Pi Zero 
 
 - **AuMaNET-Bambu-Workshop.3mf** — manually editable working project; builders never overwrite an existing copy.
 - **AuMaNET-Bambu-Workshop.generated.3mf** — reproducible six-plate starting project. Rebuild with `python scripts/build-bambu-workshop.py`. Use Reload from disk in the working project for routine geometry updates.
-- **AuMaNET-parts.3mf** — geometry-only canonical bundle, currently 12 positive parts (11 upstream plus the tray blank). Nine negative tools are excluded through `hardware: true` manifest entries. This is not the arranged print project.
+- **AuMaNET-parts.3mf** — geometry-only canonical bundle with 15 parts in this checkout. It includes 11 upstream parts and four HaLow tripod cup parts. Component references are excluded through `hardware: true` manifest entries.
 - **parts-manifest.json** — source hashes and counts for the canonical bundle.
 - **workshop-manifest.json** — plate and source mapping for the generated workshop.
 - **archive/AuMaNET-arranged-original-2026-11-06.3mf** — preserved original arranged project.
+- **[Archive of the prior arranged bundle](archive/AuMaNET-parts.pre-tripod-cup.arranged.3mf)** — the Bambu project previously saved at the canonical bundle path.
 - **validation/** — Bambu slice and reload evidence; generated G-code is for inspection and must be re-sliced after any changes.
 
 The tray parameters are in `../cad/bambu-tray-parameters.json`. `python scripts/export-bambu-tray-sources.py` exports its blank and cutters to canonical STLs; this requires CadQuery. After changing printable CAD, export it, update canonical `manifest.json` selection entries as necessary, then run from the repository root:

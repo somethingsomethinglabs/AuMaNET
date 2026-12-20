@@ -1,8 +1,10 @@
 # Upstream CAD workspace
 
+The [HaLow tripod cup](tripod-cup/README.md) uses the Seeed board references in a separate tapered enclosure with an underside mount. Its printable parts are included in the canonical print bundle.
+
 ## 3MF print bundle
 
-The 11 printable meshes are bundled in `hardware/print/AuMaNET-parts.3mf`; component reference meshes are excluded. See [print bundle instructions](../print/README.md) for Bambu Studio/P1S use and the STL update watcher. The upstream importer rebuilds the bundle automatically.
+The 11 upstream printable meshes and the local tripod cup parts are bundled in `hardware/print/AuMaNET-parts.3mf`. See [print bundle instructions](../print/README.md) for Bambu Studio/P1S use and the STL update watcher. The upstream importer rebuilds the bundle automatically.
 
 The equipment viewer now displays **13 actual, unmodified upstream V2 STL files**, replacing the original AuMaNET block concepts. Source: [ties1887 / Mesh-radio-Halow-LoRa](https://github.com/ties1887/Mesh-radio-Halow-LoRa/tree/f0d285c67bc893ddacc5d8121fe1c92385cd54fb/First-Generation-Builds/V2_30-5-2026), commit `f0d285c67bc893ddacc5d8121fe1c92385cd54fb`.
 

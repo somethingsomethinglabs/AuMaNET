@@ -328,5 +328,99 @@
         ]
       ]
     }
+  ],
+  "localParts": [
+    {
+      "id": "tripod-cup-cup",
+      "label": "HaLow tripod cup - Cup",
+      "hardware": false,
+      "filename": "AuMaNET Tripod Cup - Cup.STL",
+      "source": "scripts/export-tripod-cup.py",
+      "sha256": "60045646de050b8487e49b502a3417ab4be7596e8e0ff02966db446ddcdcd8a6",
+      "triangles": 64914,
+      "bounds": [
+        [
+          -55.0,
+          55.0
+        ],
+        [
+          -54.98912811279297,
+          54.98912811279297
+        ],
+        [
+          -4.530297273116265e-15,
+          160.0
+        ]
+      ]
+    },
+    {
+      "id": "tripod-cup-deck",
+      "label": "HaLow tripod cup - Deck",
+      "hardware": false,
+      "filename": "AuMaNET Tripod Cup - Deck.STL",
+      "source": "scripts/export-tripod-cup.py",
+      "sha256": "171c053d8d993ab46efa25044564ae58f0a5e1ce3e357ad41f208d38193990f8",
+      "triangles": 83804,
+      "bounds": [
+        [
+          -48.79999923706055,
+          48.79999923706055
+        ],
+        [
+          -48.79035186767578,
+          48.79035186767578
+        ],
+        [
+          -5.901630909226768e-15,
+          42.0
+        ]
+      ]
+    },
+    {
+      "id": "tripod-cup-sled",
+      "label": "HaLow tripod cup - Sled",
+      "hardware": false,
+      "filename": "AuMaNET Tripod Cup - Sled.STL",
+      "source": "scripts/export-tripod-cup.py",
+      "sha256": "e08806628531b4664f79c766350cef59d91f72842302585e3667614b7ba3bf8f",
+      "triangles": 10496,
+      "bounds": [
+        [
+          0.0,
+          128.0
+        ],
+        [
+          -30.0,
+          30.0
+        ],
+        [
+          2.6645352591003757e-15,
+          12.0
+        ]
+      ]
+    },
+    {
+      "id": "tripod-cup-tpu usb plug",
+      "label": "HaLow tripod cup - TPU USB plug",
+      "hardware": false,
+      "filename": "AuMaNET Tripod Cup - TPU USB plug.STL",
+      "source": "scripts/export-tripod-cup.py",
+      "sha256": "810b28d3f7f7172ee4e625ee82c666bce7a4d558a5b8f4840458c0feb63c9ff1",
+      "triangles": 1308,
+      "bounds": [
+        [
+          18.0,
+          34.0
+        ],
+        [
+          -11.114999771118164,
+          10.885000228881836
+        ],
+        [
+          3.185602823196909e-15,
+          4.400000095367432
+        ]
+      ]
+    }
   ]
 }

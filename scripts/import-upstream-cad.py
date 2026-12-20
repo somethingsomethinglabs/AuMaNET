@@ -14,6 +14,8 @@ root = pathlib.Path(__file__).resolve().parents[1]
 selection = json.loads((root / 'hardware/cad/upstream-selection.json').read_text())
 dest = root / 'docs/assets/models/ties1887-v2'
 dest.mkdir(parents=True, exist_ok=True)
+manifest_path = dest / 'manifest.json'
+existing_manifest = json.loads(manifest_path.read_text(encoding='utf-8')) if manifest_path.exists() else {}
 prefix = f"https://raw.githubusercontent.com/{selection['repository']}/{selection['commit']}/"
 
 def download(path, output, sha=None):
@@ -44,8 +46,10 @@ download('First-Generation-Builds/V2_30-5-2026/README.md', dest / 'UPSTREAM-READ
 download('README.md', dest / 'UPSTREAM-PROJECT-README.txt')
 manifest = {k:v for k,v in selection.items() if k!='files'}
 manifest['parts'] = [{k:v for k,v in p.items() if k!='data'} for p in parts]
-(dest/'manifest.json').write_text(json.dumps(manifest,indent=2)+'\n')
 (dest/'assembly.js').write_text('window.AUMANET_UPSTREAM='+json.dumps({**manifest,'parts':parts},separators=(',',':'))+';\n')
+if 'localParts' in existing_manifest:
+    manifest['localParts'] = existing_manifest['localParts']
+manifest_path.write_text(json.dumps(manifest,indent=2)+'\n',encoding='utf-8')
 page = root/'docs/equipment-3d.html'
 links = ''.join(f'<li><a href="assets/models/ties1887-v2/{urllib.parse.quote(p["filename"])}" download>{html.escape(p["label"])} · STL</a></li>' for p in parts)
 page.write_text(re.sub(r'<ul id="downloads">.*?</ul>', '<ul id="downloads">'+links+'</ul>',page.read_text(encoding='utf-8'),flags=re.S),encoding='utf-8')

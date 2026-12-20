@@ -134,6 +134,58 @@
       ],
       "material": "rigid material - select in slicer",
       "quantity": 1
+    },
+    {
+      "filename": "AuMaNET Tripod Cup - Cup.STL",
+      "sha256": "60045646de050b8487e49b502a3417ab4be7596e8e0ff02966db446ddcdcd8a6",
+      "triangles": 64914,
+      "size_mm": [
+        110.0,
+        109.97825622558594,
+        160.0
+      ],
+      "material": "rigid material - select in slicer",
+      "quantity": 1,
+      "source": "scripts/export-tripod-cup.py"
+    },
+    {
+      "filename": "AuMaNET Tripod Cup - Deck.STL",
+      "sha256": "171c053d8d993ab46efa25044564ae58f0a5e1ce3e357ad41f208d38193990f8",
+      "triangles": 83804,
+      "size_mm": [
+        97.5999984741211,
+        97.58070373535156,
+        42.00000000000001
+      ],
+      "material": "rigid material - select in slicer",
+      "quantity": 1,
+      "source": "scripts/export-tripod-cup.py"
+    },
+    {
+      "filename": "AuMaNET Tripod Cup - Sled.STL",
+      "sha256": "e08806628531b4664f79c766350cef59d91f72842302585e3667614b7ba3bf8f",
+      "triangles": 10496,
+      "size_mm": [
+        128.0,
+        60.0,
+        11.999999999999996
+      ],
+      "material": "rigid material - select in slicer",
+      "quantity": 1,
+      "source": "scripts/export-tripod-cup.py"
+    },
+    {
+      "filename": "AuMaNET Tripod Cup - TPU USB plug.STL",
+      "sha256": "810b28d3f7f7172ee4e625ee82c666bce7a4d558a5b8f4840458c0feb63c9ff1",
+      "triangles": 1308,
+      "size_mm": [
+        16.0,
+        22.0,
+        4.400000095367428
+      ],
+      "material": "TPU",
+      "quantity": 1,
+      "source": "scripts/export-tripod-cup.py"
     }
   ]
 }

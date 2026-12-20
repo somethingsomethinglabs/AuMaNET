@@ -17,8 +17,8 @@ ET.register_namespace('', NS)
 
 
 def inputs():
-    manifest = json.loads((SOURCE / 'manifest.json').read_text())
-    parts = [p for p in manifest['parts'] if not p['hardware']]
+    manifest = json.loads((SOURCE / 'manifest.json').read_text(encoding='utf-8'))
+    parts = [p for p in manifest['parts'] + manifest.get('localParts', []) if not p['hardware']]
     return manifest, [(p, (SOURCE / p['filename']).read_bytes()) for p in parts]
 
 
@@ -42,13 +42,13 @@ def build():
                     'Rebuilding does not preserve plate arrangements or slicer settings.')
     manifest, parts = inputs()
     model = ET.Element(f'{{{NS}}}model', unit='millimeter', attrib={'{http://www.w3.org/XML/1998/namespace}lang': 'en-US'})
-    ET.SubElement(model, f'{{{NS}}}metadata', name='Title').text = 'AuMaNET upstream V2 printable parts'
-    ET.SubElement(model, f'{{{NS}}}metadata', name='Designer').text = 'ties1887'
-    ET.SubElement(model, f'{{{NS}}}metadata', name='Description').text = 'CC BY-NC-SA 4.0; upstream geometry; Heltec fit unverified. Arrange and slice in Bambu Studio.'
+    ET.SubElement(model, f'{{{NS}}}metadata', name='Title').text = 'AuMaNET printable parts'
+    ET.SubElement(model, f'{{{NS}}}metadata', name='Designer').text = 'ties1887 and AuMaNET'
+    ET.SubElement(model, f'{{{NS}}}metadata', name='Description').text = 'Arrange and slice in Bambu Studio. See parts-manifest.json for source details.'
     resources = ET.SubElement(model, f'{{{NS}}}resources')
     build_node = ET.SubElement(model, f'{{{NS}}}build')
     records = []
-    # A separated staging layout, deliberately not a single print plate.
+    bounds = []
     for oid, (part, data) in enumerate(parts, 1):
         if len(data) < 84:
             raise ValueError(f"Truncated STL: {part['filename']}")
@@ -78,9 +78,16 @@ def build():
         ts = ET.SubElement(mesh, f'{{{NS}}}triangles')
         for tri in triangles:
             ET.SubElement(ts, f'{{{NS}}}triangle', **dict(zip(('v1', 'v2', 'v3'), map(str, tri))))
-        tx, ty, tz = ((oid - 1) % 4 * 110 - low[0], (oid - 1) // 4 * 110 - low[1], -low[2])
-        ET.SubElement(build_node, f'{{{NS}}}item', objectid=str(oid), transform=f'1 0 0 0 1 0 0 0 1 {tx} {ty} {tz}')
-        records.append(dict(filename=part['filename'], sha256=hashlib.sha256(data).hexdigest(), triangles=count, size_mm=size, material=material, quantity=1))
+        bounds.append(low)
+        record = dict(filename=part['filename'], sha256=hashlib.sha256(data).hexdigest(), triangles=count, size_mm=size, material=material, quantity=1)
+        if 'source' in part:
+            record['source'] = part['source']
+        records.append(record)
+    # A separated staging layout, sized for both the upstream and local parts.
+    pitch_x, pitch_y = (max((r['size_mm'][a] for r in records), default=0) + 10 for a in range(2))
+    for index, low in enumerate(bounds):
+        tx, ty, tz = (index % 4 * pitch_x - low[0], index // 4 * pitch_y - low[1], -low[2])
+        ET.SubElement(build_node, f'{{{NS}}}item', objectid=str(index + 1), transform=f'1 0 0 0 1 0 0 0 1 {tx} {ty} {tz}')
     OUTPUT.mkdir(parents=True, exist_ok=True)
     temp = target.with_suffix('.3mf.tmp')
     with zipfile.ZipFile(temp, 'w', zipfile.ZIP_DEFLATED) as archive:
